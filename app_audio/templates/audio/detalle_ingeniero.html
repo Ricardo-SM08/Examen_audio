@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}{{ ingeniero.Nombre_Ingeniero }} | Detalle{% endblock %}
+
+{% block contenido %}
+<article class="artist-detail">
+    <div class="artist-banner">
+        {% if ingeniero.Foto_Ingeniero %}
+            <img src="{{ ingeniero.Foto_Ingeniero.url }}" alt="{{ ingeniero.Nombre_Ingeniero }}" class="detail-placeholder" style="object-fit: cover;">
+        {% else %}
+            <div class="detail-placeholder">🎤</div>
+        {% endif %}
+
+        <div class="artist-info">
+            <h1>{{ ingeniero.Nombre_Ingeniero }} {{ ingeniero.Apellido_Ingeniero }}</h1>
+            <h3>{{ ingeniero.Especialidad_Audio }}</h3>
+            <p>Años de Experiencia: <strong>{{ ingeniero.Anios_Experiencia }}</strong></p>
+            <p>Equipo Preferido: {{ ingeniero.Equipo_Preferido|default:"No especificado" }}</p>
+        </div>
+    </div>
+    
+    <div class="detail-actions">
+        <a href="{% url 'app_audio:crear_sesion' %}" class="btn btn-primary">
+            + Programar Sesión
+        </a>
+        <a href="{% url 'app_audio:confirmar_borrado_ingeniero' ingeniero_id=ingeniero.ID_Ingeniero %}" class="btn btn-danger">
+            Despedir Ingeniero
+        </a>
+    </div>
+
+    <section class="songs-section">
+        <h2>Sesiones Asignadas ({{ sesiones|length }} proyectos)</h2>
+        {% if sesiones %}
+        <ul class="song-list">
+            {% for sesion in sesiones %}
+            <li>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    
+                    <div style="flex-grow: 1;">
+                        <strong>{{ sesion.Nombre_Proyecto }}</strong> (Artista: {{ sesion.Artista_Principal }}) <br>
+                        <small>
+                            Fecha: {{ sesion.Fecha_Sesion|date:"Y-m-d" }} | Duración: {{ sesion.Duracion_Horas }}h
+                        </small>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este ingeniero no tiene sesiones programadas.</p>
+        {% endif %}
+    </section>
+    
+    <div class="detail-actions" style="margin-top: 20px; justify-content: flex-start;">
+        <a href="{% url 'app_audio:listar_ingenieros' %}" class="btn btn-secondary">
+            ← Volver al Staff
+        </a>
+    </div>
+</article>
+{% endblock %}

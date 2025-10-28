@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo %} Eliminar Ingeniero | AudioFlow{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres despedir a "{{ ingeniero.Nombre_Ingeniero }} {{ ingeniero.Apellido_Ingeniero }}"?</h2>
+<p>Esta acción es **irreversible** y eliminará todas las sesiones asignadas a este ingeniero.</p>
+
+<form method="post" action="{% url 'app_audio:borrar_ingeniero' ingeniero_id=ingeniero.ID_Ingeniero %}">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, DESPEDIR</button>
+        <a href="{% url 'app_audio:detalle_ingeniero' ingeniero_id=ingeniero.ID_Ingeniero %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

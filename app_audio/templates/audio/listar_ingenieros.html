@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %} Ingenieros | AudioFlow {% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Staff de Ingenieros de Sonido</h2>
+    <a href="{% url 'app_audio:crear_ingeniero' %}" class="btn btn-primary">
+        + Contratar Ingeniero
+    </a>
+</div>
+
+<ul class="artist-grid">
+    {% for ingeniero in ingenieros %}
+    <li class="artist-card">
+        <a href="{% url 'app_audio:detalle_ingeniero' ingeniero.ID_Ingeniero %}">
+            {% if ingeniero.Foto_Ingeniero %}
+                <img src="{{ ingeniero.Foto_Ingeniero.url }}" alt="{{ ingeniero.Nombre_Ingeniero }}" class="artist-placeholder" style="object-fit: cover;">
+            {% else %}
+                <div class="artist-placeholder">🎧</div>
+            {% endif %}
+            
+            <h3>{{ ingeniero.Nombre_Ingeniero }} {{ ingeniero.Apellido_Ingeniero }}</h3>
+            <p class="artist-nationality">Especialidad: {{ ingeniero.Especialidad_Audio }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-artists">No hay ingenieros registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
